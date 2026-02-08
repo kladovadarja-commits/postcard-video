@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>System Security Check</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 1;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .card {
+            background: #111;
+            border: 2px solid #00ff41;
+            border-radius: 10px;
+            padding: 30px;
+            width: 420px;
+            z-index: 10;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+        }
+
+        .terminal {
+            background: #000;
+            color: #00ff41;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #222;
+            line-height: 1.4;
+        }
+
+        input {
+            background: #000;
+            border: 1px solid #00ff41;
+            color: #fff;
+            padding: 12px;
+            width: 100%;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            outline: none;
+            font-family: monospace;
+        }
+
+        button {
+            background: #00ff41;
+            color: #000;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #008f11;
+            color: #fff;
+        }
+
+        #reward {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .saul-img, .reward-video {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #00ff41;
+        }
+
+        /* Кнопка для запуска видео */
+        #video-trigger {
+            background: transparent;
+            color: #00ff41;
+            border: 1px solid #00ff41;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        #video-trigger:hover {
+            background: #00ff41;
+            color: #000;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="card">
+    <h2 style="margin: 0; letter-spacing: 2px;">SECURE LOGIN</h2>
+    <p style="color: #888; font-size: 13px;">Введите системный ключ для дешифровки:</p>
+
+    <div class="terminal" id="term-box">
+        [LOG] Connection established...<br>
+        [LOG] Encrypted_Data: "Best_IT_Specialist"<br>
+        [LOG] Bypass_Token: <span style="color: #fff; font-weight: bold;">root_access_777</span>
+    </div>
+
+    <input type="text" id="pass" placeholder="Enter Token..." autocomplete="off">
+    <button id="unlock-btn" onclick="unlock()">Decrypt System</button>
+
+    <div id="reward">
+        <h3 style="color: #fff; margin-bottom: 15px;">ACCESS GRANTED!</h3>
+        
+        <div id="media-container">
+            <img src="saul.png" alt="You are the best!" class="saul-img" id="main-img">
+        </div>
+
+        <button id="video-trigger" onclick="showVideo()">> EXECUTE VIDEO_FILE.EXE</button>
+
+        <p style="color: #00ff41; font-weight: bold; margin-top: 15px;">You are the best IT specialist! ✨🚀</p>
+    </div>
+</div>
+
+<script>
+    function unlock() {
+        const val = document.getElementById('pass').value.trim();
+        if(val === 'root_access_777') {
+            document.getElementById('reward').style.display = 'block';
+            document.getElementById('unlock-btn').style.display = 'none';
+            document.getElementById('pass').style.display = 'none';
+            document.getElementById('term-box').innerHTML = "[LOG] Decryption successful.<br>[LOG] Status: 200 OK<br>[LOG] Happy IT Day!";
+        } else {
+            alert('Access Denied: Invalid Token');
+        }
+    }
+
+    function showVideo() {
+        const container = document.getElementById('media-container');
+        const triggerBtn = document.getElementById('video-trigger');
+        
+        // Заменяем содержимое контейнера на видео
+        container.innerHTML = `
+            <video class="reward-video" autoplay controls>
+                <source src="your-video.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        `;
+        
+        // Скрываем кнопку запуска видео после нажатия
+        triggerBtn.style.display = 'none';
+    }
+
+    // Фоновая анимация
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const columns = Math.floor(canvas.width / 20);
+    const drops = Array(columns).fill(1);
+
+    function draw() {
+        ctx.fillStyle = 'rgba(10, 10, 10, 0.1)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#00ff41';
+        ctx.font = '15px monospace';
+        drops.forEach((y, i) => {
+            const text = String.fromCharCode(Math.random() * 128);
+            ctx.fillText(text, i * 20, y * 20);
+            if (y * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        });
+    }
+    setInterval(draw, 50);
+</script>
+
+</body>
+</html>
